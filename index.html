@@ -1,90 +1,183 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>今晚吃什么？</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <style>
-    body {
-      margin: 0;
-      height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      background: #fff8ee;
-      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-      text-align: center;
-    }
+<title>今晚吃什么？</title>
 
-    .container {
-      padding: 30px;
-    }
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #fff8ee;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  text-align: center;
+}
 
-    h1 {
-      font-size: 38px;
-      margin-bottom: 40px;
-    }
+.container {
+  padding: 25px;
+  width: 90%;
+}
 
-    #result {
-      font-size: 28px;
-      font-weight: bold;
-      min-height: 50px;
-      margin-bottom: 30px;
-    }
+h1 {
+  font-size: 36px;
+}
 
-    button {
-      font-size: 22px;
-      padding: 16px 35px;
-      border: none;
-      border-radius: 15px;
-      background: #ff7a59;
-      color: white;
-      cursor: pointer;
-    }
+#result {
+  font-size: 28px;
+  font-weight: bold;
+  margin: 30px 0;
+}
 
-    button:active {
-      transform: scale(0.95);
-    }
-  </style>
+input {
+  width: 80%;
+  padding: 12px;
+  font-size: 18px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  margin-bottom: 15px;
+}
+
+button {
+  font-size: 18px;
+  padding: 12px 20px;
+  margin: 8px;
+  border: none;
+  border-radius: 12px;
+  background: #ff7a59;
+  color: white;
+}
+
+button:active {
+  transform: scale(0.95);
+}
+</style>
+
 </head>
 
 <body>
 
-  <div class="container">
-    <h1>🍽️ 今晚吃什么？</h1>
+<div class="container">
 
-    <div id="result">点击下面的按钮</div>
+<h1>🍽️ 今晚吃什么？</h1>
 
-    <button onclick="chooseRestaurant()">
-      帮我选一家
-    </button>
-  </div>
+<div id="result">
+点击按钮开始选择
+</div>
 
-  <script>
-    const restaurants = [
-      "大三元",
-      "澳门街",
-      "猪肚鸡",
-      "火锅",
-      "大槐树",
-      "金刚山",
-      "马来餐",
-      "韩餐",
-      "云尚米线",
-      "其他米线",
-      "杠上花",
-      "kebab"
-    ];
 
-    function chooseRestaurant() {
-      const randomIndex = Math.floor(Math.random() * restaurants.length);
-      const restaurant = restaurants[randomIndex];
+<input id="restaurantInput" placeholder="输入新餐馆名字">
 
-      document.getElementById("result").innerText =
-        "🎉 今晚吃：" + restaurant;
-    }
-  </script>
+<br>
+
+<button onclick="addRestaurant()">
+➕ 添加餐馆
+</button>
+
+<button onclick="chooseRestaurant()">
+🎲 帮我选一家
+</button>
+
+<br>
+
+<button onclick="resetRestaurants()">
+🔄 重置餐馆列表
+</button>
+
+
+</div>
+
+
+<script>
+
+const defaultRestaurants = [
+  "大三元",
+  "澳门街",
+  "猪肚鸡",
+  "火锅",
+  "大槐树",
+  "金刚山",
+  "马来餐",
+  "韩餐",
+  "云尚米线",
+  "其他米线",
+  "杠上花",
+  "kebab"
+];
+
+
+let restaurants = JSON.parse(localStorage.getItem("restaurants")) 
+|| defaultRestaurants;
+
+
+
+function addRestaurant(){
+
+  let input = document.getElementById("restaurantInput");
+
+  let name = input.value.trim();
+
+
+  if(name !== ""){
+
+    restaurants.push(name);
+
+    localStorage.setItem(
+      "restaurants",
+      JSON.stringify(restaurants)
+    );
+
+    input.value = "";
+
+    alert("已添加：" + name);
+  }
+
+}
+
+
+
+function chooseRestaurant(){
+
+  if(restaurants.length === 0){
+
+    document.getElementById("result").innerText =
+    "请先添加餐馆";
+
+    return;
+  }
+
+
+  let index = Math.floor(
+    Math.random() * restaurants.length
+  );
+
+
+  document.getElementById("result").innerText =
+  "🎉 今晚吃：" + restaurants[index];
+
+}
+
+
+
+function resetRestaurants(){
+
+  restaurants = [...defaultRestaurants];
+
+  localStorage.setItem(
+    "restaurants",
+    JSON.stringify(restaurants)
+  );
+
+
+  alert("餐馆列表已重置");
+
+}
+
+</script>
 
 </body>
 </html>
