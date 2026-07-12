@@ -25,17 +25,19 @@ body {
 
 h1 {
   font-size: 36px;
+  margin-bottom: 35px;
 }
 
 #result {
   font-size: 28px;
   font-weight: bold;
   margin: 30px 0;
+  min-height: 40px;
 }
 
 input {
   width: 80%;
-  padding: 12px;
+  padding: 14px;
   font-size: 18px;
   border-radius: 10px;
   border: 1px solid #ccc;
@@ -43,9 +45,9 @@ input {
 }
 
 button {
-  font-size: 18px;
-  padding: 12px 20px;
-  margin: 8px;
+  font-size: 20px;
+  padding: 15px 25px;
+  margin: 10px;
   border: none;
   border-radius: 12px;
   background: #ff7a59;
@@ -55,6 +57,7 @@ button {
 button:active {
   transform: scale(0.95);
 }
+
 </style>
 
 </head>
@@ -65,27 +68,27 @@ button:active {
 
 <h1>🍽️ 今晚吃什么？</h1>
 
+
+<button onclick="chooseRestaurant()">
+🎲 随机选择今天吃什么
+</button>
+
+
 <div id="result">
-点击按钮开始选择
+等待选择...
 </div>
 
 
-<input id="restaurantInput" placeholder="输入新餐馆名字">
+<input 
+id="restaurantInput" 
+placeholder="新添加餐馆">
+
 
 <br>
+
 
 <button onclick="addRestaurant()">
-➕ 添加餐馆
-</button>
-
-<button onclick="chooseRestaurant()">
-🎲 帮我选一家
-</button>
-
-<br>
-
-<button onclick="resetRestaurants()">
-🔄 还原初始餐馆列表
+确认新添加餐馆
 </button>
 
 
@@ -110,8 +113,22 @@ const defaultRestaurants = [
 ];
 
 
-let restaurants = JSON.parse(localStorage.getItem("restaurants")) 
-|| defaultRestaurants;
+let restaurants = JSON.parse(
+localStorage.getItem("restaurants")
+) || defaultRestaurants;
+
+
+
+function chooseRestaurant(){
+
+  let index = Math.floor(
+    Math.random() * restaurants.length
+  );
+
+  document.getElementById("result").innerText =
+  "🎉 " + restaurants[index];
+
+}
 
 
 
@@ -131,49 +148,12 @@ function addRestaurant(){
       JSON.stringify(restaurants)
     );
 
+
     input.value = "";
 
     alert("已添加：" + name);
+
   }
-
-}
-
-
-
-function chooseRestaurant(){
-
-  if(restaurants.length === 0){
-
-    document.getElementById("result").innerText =
-    "请先添加餐馆";
-
-    return;
-  }
-
-
-  let index = Math.floor(
-    Math.random() * restaurants.length
-  );
-
-
-  document.getElementById("result").innerText =
-  "🎉 今晚吃：" + restaurants[index];
-
-}
-
-
-
-function resetRestaurants(){
-
-  restaurants = [...defaultRestaurants];
-
-  localStorage.setItem(
-    "restaurants",
-    JSON.stringify(restaurants)
-  );
-
-
-  alert("餐馆列表已重置");
 
 }
 
